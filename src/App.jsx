@@ -6,6 +6,7 @@ import { Toast, LoadingBar, ConfirmModal } from './components/ui'
 import { LancModal, BenefModal, TipoModal } from './components/financial/Modals'
 import { FinanceiroPage } from './pages/Financeiro'
 import { PDVPage } from './pages/PDV'
+import { PedidosPage } from './pages/Pedidos'
 import './styles/global.css'
 
 export default function App() {
@@ -101,7 +102,7 @@ export default function App() {
 
         {page === 'financeiro' && <FinanceiroPage data={financData} />}
         {page === 'pdv'        && <PDVPage data={appData} showToast={showToast} />}
-        {page === 'pedidos'    && <PedidosPlaceholder />}
+        {page === 'pedidos'    && <PedidosPage data={appData} showToast={showToast} />}
       </div>
 
       {/* Modais globais */}
@@ -160,12 +161,3 @@ if (savedWp) {
   styleElem.innerHTML = `body::before{background:${savedWp} !important; filter: brightness(0.7);}`
 }
 
-function PedidosPlaceholder() {
-  return (
-    <div className="page" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '60vh', color: 'var(--muted)', flexDirection: 'column', gap: 12 }}>
-      <div style={{ fontSize: 48 }}>📝</div>
-      <div style={{ fontSize: 16, fontWeight: 700 }}>Formatador de Pedidos</div>
-      <div style={{ fontSize: 13 }}>Em breve nesta versão React</div>
-    </div>
-  )
-}

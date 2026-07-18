@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react'
-import { fmt, today, currentMonth } from '../../lib/supabase'
-import { Modal } from '../ui'
+import { fmt, today, currentMonth } from '../lib/supabase'
+import { Modal } from '../components/ui'
 
 export function PDVPage({ data, showToast }) {
   const { produtos, beneficiarios, tipos, saveLanc, saveProduto, deleteProduto } = data
@@ -102,8 +102,8 @@ export function PDVPage({ data, showToast }) {
           <div className="pdv-grid">
             {!filtered.length
               ? <div style={{ color: 'var(--muted)', fontSize: 12, gridColumn: '1/-1', padding: 24, textAlign: 'center' }}>
-                  {produtos.length === 0 ? 'Nenhum produto cadastrado. Clique em "+ Produto" para adicionar.' : 'Nenhum produto encontrado.'}
-                </div>
+                {produtos.length === 0 ? 'Nenhum produto cadastrado. Clique em "+ Produto" para adicionar.' : 'Nenhum produto encontrado.'}
+              </div>
               : filtered.map((p) => (
                 <div key={p.id} className="pdv-card" onClick={() => addToCart(p)}>
                   <div className="pdv-card-emoji">{p.emoji || '📦'}</div>
@@ -122,7 +122,7 @@ export function PDVPage({ data, showToast }) {
           {/* Qty rápida */}
           <div className="pdv-qty-fast">
             <span className="pdv-qty-lbl" style={{ fontSize: 10, fontWeight: 700, color: 'var(--muted)', whiteSpace: 'nowrap' }}>Qtd Rápida:</span>
-            {[1,2,3,4,5,10].map((n) => (
+            {[1, 2, 3, 4, 5, 10].map((n) => (
               <button key={n} className={`pdv-qty-btn ${qty === n ? 'active' : ''}`} onClick={() => setQty(n)}>{n}</button>
             ))}
             <button className="pdv-qty-btn" style={{ borderRadius: 14, width: 'auto', padding: '0 12px' }} onClick={() => { const v = parseInt(prompt('Quantidade:', qty)); if (v > 0) setQty(v) }}>Outra...</button>
@@ -148,7 +148,7 @@ export function PDVPage({ data, showToast }) {
           <div className="cart-group">
             <div className="cart-group-title">💳 Forma de Pagamento</div>
             <select className="cart-select" value={payment} onChange={(e) => setPayment(e.target.value)}>
-              {['PIX','Dinheiro','Transferência','Cartão'].map((o) => <option key={o}>{o}</option>)}
+              {['PIX', 'Dinheiro', 'Transferência', 'Cartão'].map((o) => <option key={o}>{o}</option>)}
             </select>
           </div>
 

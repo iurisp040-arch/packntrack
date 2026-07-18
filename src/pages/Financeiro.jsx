@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react'
-import { fmt, fmtD, ini, nomeMes, today, currentMonth } from '../../lib/supabase'
-import { Modal, ConfirmModal } from '../ui'
+import { fmt, fmtD, ini, nomeMes, today, currentMonth } from '../lib/supabase'
+import { Modal, ConfirmModal } from '../components/ui'
 
 const TABS = [
   { id: 'dashboard',     icon: '📊', label: 'Dashboard' },
